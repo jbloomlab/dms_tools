@@ -99,6 +99,10 @@ static PyObject *AlignSubamplicon(PyObject *self, PyObject *args) {
     len_refseq = (long) strlen(refseq);
     len_r1 = (long) strlen(r1);
     len_r2 = (long) strlen(r2);
+    if (refseqstart < 0 || refseqend < refseqstart || refseqend > len_refseq) {
+        PyErr_SetString(PyExc_ValueError, "Invalid refseqstart or refseqend");
+        return NULL;
+    }
     if (refseqstart + len_r1 - 1 > len_refseq) {
         PyErr_SetString(PyExc_ValueError, "R1 extends outside refseq");
         return NULL;
